@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const LINKS = [
+  { href: '/matchups', label: '붙여봐' },
   { href: '/fighters', label: '선수' },
   { href: '/schedule', label: '경기 일정' },
   { href: '/', label: '랭킹' },

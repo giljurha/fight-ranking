@@ -1086,3 +1086,209 @@ button:focus-visible {
 .vote-table tbody tr:last-child td {
   border-bottom: 0;
 }
+
+/* ---------- 붙여봐 (브랜드: 검정 + 노랑) ---------- */
+
+:root {
+  --butyeo-black: #111114;
+  --butyeo-yellow: #ffd400;
+}
+
+.butyeo-head h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.butyeo-slogan {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--butyeo-black);
+  color: var(--butyeo-yellow);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.butyeo-picker {
+  margin-top: 16px;
+  background: var(--butyeo-black);
+  color: #fff;
+  border-color: var(--butyeo-black);
+}
+
+.butyeo-picker .muted,
+.butyeo-picker .state {
+  color: #b9b9c4;
+}
+
+.butyeo-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.butyeo-select {
+  width: 100%;
+  background: #fff;
+  color: var(--butyeo-black);
+  min-height: 48px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.butyeo-vs {
+  color: var(--butyeo-yellow);
+  font-weight: 900;
+  font-size: 1.4rem;
+  font-style: italic;
+}
+
+button.butyeo-go {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  min-height: 56px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--butyeo-yellow);
+  color: var(--butyeo-black);
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+button.butyeo-go:disabled {
+  opacity: 0.45;
+}
+
+.butyeo-hint {
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+.board-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.board-row.mine {
+  border-color: var(--butyeo-yellow);
+  box-shadow: inset 4px 0 0 var(--butyeo-yellow);
+}
+
+.board-place {
+  font-weight: 900;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+button.board-pair {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.board-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.board-side.right {
+  justify-content: flex-end;
+}
+
+.board-avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 0.95rem;
+}
+
+.board-name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.board-vs {
+  font-weight: 900;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.board-count {
+  display: grid;
+  justify-items: end;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.board-bar {
+  grid-column: 2 / -1;
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.board-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--butyeo-yellow);
+  transition: width 0.3s;
+}
+
+.board-mine {
+  grid-column: 2 / -1;
+  justify-self: start;
+}
+
+.board-note {
+  margin: 12px 0 0;
+}
+
+.board-note a {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .butyeo-row {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .board-avatar {
+    display: none;
+  }
+}

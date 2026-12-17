@@ -15,6 +15,8 @@ export const fightKeys = {
   fighterBouts: (id: number) => ['fighters', 'bouts', id] as const,
   // 'fighters' 아래에 두어 경기·선수가 바뀌면(useInvalidateAll) 후보도 다시 계산되게 함
   matchups: (id: number) => ['fighters', 'matchups', id] as const,
+  // 붙여봐 화면 대진 순위. 'fighters' 아래라 선수·경기가 바뀌면 같이 새로 고침
+  matchupBoard: (wc: string) => ['fighters', 'matchupBoard', wc] as const,
   opponentSearch: (wc: string, q: string) => ['fighters', 'opponentSearch', wc, q] as const,
   bouts: () => ['bouts'] as const,
   boutList: (status: string) => ['bouts', status] as const,
