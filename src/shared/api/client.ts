@@ -1,4 +1,4 @@
-/** 격투 랭킹 백엔드 (backend :fight) 공통 설정 */
+/** 한국 격투 기록 백엔드 (backend fight_ranking) 공통 설정. 조회 전용 */
 
 import axios from 'axios'
 
@@ -6,38 +6,6 @@ import axios from 'axios'
 export const FIGHT_API_URL = process.env.NEXT_PUBLIC_FIGHT_API_URL ?? 'http://localhost:8086'
 
 export const client = axios.create({ baseURL: `${FIGHT_API_URL}/api`, timeout: 10_000 })
-
-// ---------- 관리자 토큰 ----------
-// 탭을 닫으면 사라지도록 sessionStorage. 저장이 막힌 환경(시크릿 창 등)에서는 저장 없이 동작
-
-const ADMIN_TOKEN_KEY = 'fight-admin-token'
-export const ADMIN_TOKEN_HEADER = 'X-Admin-Token'
-
-export function getAdminToken(): string | null {
-  try {
-    return typeof window === 'undefined' ? null : sessionStorage.getItem(ADMIN_TOKEN_KEY)
-  } catch {
-    return null
-  }
-}
-
-export function setAdminToken(token: string | null) {
-  try {
-    if (token) sessionStorage.setItem(ADMIN_TOKEN_KEY, token)
-    else sessionStorage.removeItem(ADMIN_TOKEN_KEY)
-  } catch {
-    // 저장 못 해도 이번 화면에서는 계속 쓸 수 있음
-  }
-}
-
-// 등록·수정·결과 입력(GET 이외)에만 토큰을 붙임. GET에 붙이면 불필요한 CORS preflight가 생김
-client.interceptors.request.use((config) => {
-  const token = getAdminToken()
-  if (token && config.method !== 'get') config.headers.set(ADMIN_TOKEN_HEADER, token)
-  return config
-})
-
-// ---------- 오류 ----------
 
 interface ErrorResponse {
   message?: string

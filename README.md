@@ -1,6 +1,7 @@
-# project_fight_ranking
+# project_fight_ranking — 한국 격투 기록
 
-격투 자체 랭킹 프론트 (Next.js 16 + React Query). 백엔드는 `C:\letsgo\backend\fight_ranking` (`:fight`, 포트 8086).
+한국에서 열린 격투 대회(ROAD FC · 블랙컴뱃 · ZFN)와 경기 결과를 연도별 타임라인으로 보여 주는 프론트 (Next.js 16 + React Query).
+백엔드는 `C:\letsgo\backend\fight_ranking` (포트 8086, 조회 전용).
 
 ```bash
 npm install
@@ -10,8 +11,8 @@ npm run dev                  # http://localhost:3000
 
 | 경로 | 화면 |
 | --- | --- |
-| `/?weight=LIGHT` | 체급별 랭킹 |
-| `/fighters` | 선수 검색 |
-| `/fighters/{id}` | 프로필·최근 5경기·전적·예정 경기 |
-| `/schedule` | 다가오는 경기 / 최근 결과 |
-| `/admin` | 선수 등록, 경기 잡기, 결과 입력 (관리자 토큰, 로컬 기본값 `local-admin-token`) |
+| `/` | 가장 최근 연도의 대회 타임라인 (월 → 대회 → 경기) |
+| `/?year=2025&promotion=ROAD_FC` | 연도·단체 지정 (주소로 공유 가능) |
+| `/events/{id}` | 대회 하나, 모든 경기 펼침 |
+
+코드: `src/features/archive` (API·쿼리·화면), `src/app` (라우트), `src/shared` (API 클라이언트·공용 UI).
